@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Solutions — Business Support</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #24233b;
+      background: #fff;
+      line-height: 1.6;
+    }
+    .hero {
+      min-height: 440px;
+      padding: 28px max(6vw, 24px) 72px;
+      color: #fff;
+      background: linear-gradient(120deg, #33216e 0%, #5842a4 55%, #7863c4 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 430px;
+      height: 430px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 50%;
+      right: -100px;
+      top: 50px;
+      box-shadow: 0 0 0 45px rgba(255,255,255,.035), 0 0 0 90px rgba(255,255,255,.025);
+    }
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 1;
+    }
+    .brand { font-size: 23px; font-weight: 700; letter-spacing: .3px; }
+    .nav a { color: #fff; text-decoration: none; font-size: 14px; opacity: .9; }
+    .hero-content {
+      max-width: 1120px;
+      margin: 76px auto 0;
+      position: relative;
+      z-index: 1;
+    }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #d7ceff;
+    }
+    h1 {
+      max-width: 700px;
+      margin: 12px 0 16px;
+      font-size: clamp(38px, 6vw, 66px);
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+    }
+    .hero p { max-width: 590px; margin: 0; color: #e7e2ff; font-size: 17px; }
+    .button {
+      display: inline-block;
+      margin-top: 28px;
+      padding: 13px 24px;
+      border-radius: 4px;
+      background: #fff;
+      color: #44318a;
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 8px 22px #1c124955; }
+    main { padding: 78px max(6vw, 24px) 90px; }
+    .intro { max-width: 1120px; margin: 0 auto 38px; }
+    .intro .eyebrow { color: #7562bd; }
+    h2 { font-size: clamp(30px, 4vw, 43px); line-height: 1.15; margin: 10px 0; color: #282443; }
+    .intro p { max-width: 720px; color: #77758a; margin: 12px 0 0; }
+    .services {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .card {
+      min-height: 220px;
+      padding: 28px 26px;
+      border-radius: 8px;
+      background: #f5f3fb;
+      border: 1px solid #eeebf7;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 14px 30px #30245d16; }
+    .number { color: #8c7bd0; font-size: 13px; font-weight: 700; letter-spacing: 1px; }
+    .icon {
+      width: 48px; height: 48px; display: grid; place-items: center;
+      margin: 17px 0 14px; border-radius: 12px;
+      background: #e6e0fa; color: #5945a5; font-size: 23px;
+    }
+    h3 { margin: 0 0 8px; font-size: 21px; color: #302b4d; }
+    .card p { margin: 0; color: #77758a; font-size: 14px; }
+    .note {
+      max-width: 1120px; margin: 54px auto 0; padding: 28px;
+      background: #34236f; color: #fff; border-radius: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 24px;
+    }
+    .note h2 { color: #fff; font-size: 27px; margin: 0 0 6px; }
+    .note p { color: #ded8fa; margin: 0; }
+    .note .button { margin: 0; white-space: nowrap; }
+    footer { padding: 24px; text-align: center; background: #211747; color: #d8d2ef; font-size: 13px; }
+    @media (max-width: 800px) {
+      .services { grid-template-columns: repeat(2, 1fr); }
+      .hero-content { margin-top: 62px; }
+      main { padding-top: 58px; }
+    }
+    @media (max-width: 540px) {
+      .hero { min-height: 420px; padding: 22px 20px 58px; }
+      .brand { font-size: 19px; }
+      .nav a { font-size: 12px; }
+      .hero-content { margin-top: 66px; }
+      .hero p { font-size: 15px; }
+      main { padding: 52px 20px 60px; }
+      .services { grid-template-columns: 1fr; gap: 14px; }
+      .card { min-height: auto; padding: 23px; }
+      .note { align-items: flex-start; flex-direction: column; padding: 24px; }
+      .note .button { margin-top: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav">
+      <div class="brand">NORTHSTAR<span style="color:#c9bdff">.</span></div>
+      <a href="#services">OUR SERVICES&nbsp; ↓</a>
+    </nav>
+    <div class="hero-content">
+      <div class="eyebrow">Business consulting</div>
+      <h1>Smart solutions for a stronger business</h1>
+      <p>Clear advice, practical strategy and thoughtful support to help your business move forward with confidence.</p>
+      <a class="button" href="#services">Explore services</a>
+    </div>
+  </header>
+
+  <main id="services">
+    <section class="intro">
+      <div class="eyebrow">What we do</div>
+      <h2>We'll help manage your business</h2>
+      <p>We bring structure to big ideas and help teams make their next move. Choose the support that fits your goals.</p>
+    </section>
+
+    <section class="services">
+      <article class="card">
+        <div class="number">01 / SUPPORT</div><div class="icon">✦</div>
+        <h3>Consultations</h3><p>Get a fresh perspective and practical answers to your business questions.</p>
+      </article>
+      <article class="card">
+        <div class="number">02 / DIRECTION</div><div class="icon">⌖</div>
+        <h3>Strategy</h3><p>Build a clear plan, set priorities and turn your goals into achievable steps.</p>
+      </article>
+      <article class="card">
+        <div class="number">03 / GROWTH</div><div class="icon">↗</div>
+        <h3>Investment</h3><p>Explore opportunities and make thoughtful decisions about future growth.</p>
+      </article>
+      <article class="card">
+        <div class="number">04 / REACH</div><div class="icon">◎</div>
+        <h3>Marketing</h3><p>Connect with the right audience through focused communication and planning.</p>
+      </article>
+      <article class="card">
+        <div class="number">05 / START</div><div class="icon">⌘</div>
+        <h3>Startups</h3><p>Shape an early idea into a strong foundation for a new business.</p>
+      </article>
+      <article class="card">
+        <div class="number">06 / CHANGE</div><div class="icon">◇</div>
+        <h3>Anti-Crisis</h3><p>Find a steady path through challenges with calm, structured decisions.</p>
+      </article>
+    </section>
+
+    <section class="note">
+      <div><h2>Ready for your next step?</h2><p>Let's turn your plans into progress.</p></div>
+      <a class="button" href="mailto:hello@example.com">Contact us</a>
+    </section>
+  </main>
+  <footer>© 2026 NORTHSTAR — Business consulting</footer>
+</body>
+</html>
